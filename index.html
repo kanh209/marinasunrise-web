@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marina Sunrise Hotel – Đặt phòng trực tiếp | Quy Nhơn</title>
+<meta name="description" content="Đặt phòng trực tiếp tại Khách sạn Marina – Marina Sunrise Hotel, Nguyễn Thái Học, Cát Tiến, Quy Nhơn. Xem phòng trống, giữ phòng ngay, thanh toán khi nhận phòng.">
+<meta property="og:title" content="Marina Sunrise Hotel – Đặt phòng trực tiếp">
+<meta property="og:description" content="Xem phòng trống và giữ phòng ngay. Khách sạn gọi xác nhận, thanh toán khi nhận phòng.">
+<meta name="theme-color" content="#22355E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://online.gov.vn https://*.online.gov.vn; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#booking" data-i18n="skip">Tới khung đặt phòng</a>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Marina Sunrise Hotel">
+    <img src="logo-white.png" alt="" width="58" height="41">
+    <span>Marina Sunrise</span>
+  </a>
+  <nav class="nav" aria-label="Chính">
+    <a href="#rooms" data-i18n="navRooms">Loại phòng</a>
+    <a href="#lookup" data-i18n="navLookup">Tra cứu đơn</a>
+    <a href="#contact" data-i18n="navContact">Liên hệ</a>
+  </nav>
+  <div class="top-actions">
+    <button class="lang" id="lang-btn" type="button" aria-label="Đổi ngôn ngữ / Change language">EN</button>
+    <a class="call" id="call-top" href="tel:0941710046"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v3a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>0941 710 046</span></a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="sun" viewBox="0 0 600 300" aria-hidden="true">
+    <g class="rays" stroke="#FFDBA5" stroke-width="7" stroke-linecap="round">
+      <line x1="300" y1="70" x2="300" y2="10"/><line x1="245" y1="78" x2="226" y2="22"/><line x1="355" y1="78" x2="374" y2="22"/>
+      <line x1="197" y1="101" x2="160" y2="54"/><line x1="403" y1="101" x2="440" y2="54"/><line x1="160" y1="138" x2="108" y2="105"/>
+      <line x1="440" y1="138" x2="492" y2="105"/><line x1="136" y1="186" x2="78" y2="168"/><line x1="464" y1="186" x2="522" y2="168"/>
+    </g>
+    <path d="M150 300a150 150 0 01300 0z" fill="#FFDBA5"/>
+  </svg>
+  <div class="hero-text">
+    <h1 id="hero-title" data-i18n="heroTitle" data-cms="hero_title">Đặt phòng trực tiếp tại Marina Sunrise</h1>
+    <p data-i18n="heroSub" data-cms="hero_sub">Chọn ngày, chọn loại phòng. Phòng được giữ ngay, khách sạn gọi xác nhận và bạn thanh toán khi nhận phòng.</p>
+  </div>
+  <svg class="horizon" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C 120 10, 240 10, 360 40 S 600 70, 720 40 960 10, 1080 40 1320 70, 1440 40 V90 H0Z" fill="#FFF8EE"/>
+    <path d="M0 40 C 120 10, 240 10, 360 40 S 600 70, 720 40 960 10, 1080 40 1320 70, 1440 40" fill="none" stroke="#FFDBA5" stroke-width="3"/>
+  </svg>
+</section>
+
+<main>
+  <section class="booking" id="booking" aria-label="Đặt phòng">
+    <div id="demo-note" class="demo-note" hidden data-i18n="demo">Chế độ xem thử: dữ liệu mẫu, không tạo đơn thật.</div>
+    <div id="closed-note" class="closed-note" hidden></div>
+
+    <form class="search" id="search-form" novalidate>
+      <label class="f">
+        <span data-i18n="checkIn">Nhận phòng</span>
+        <input type="date" id="in-date" required>
+        <small id="in-hint"></small>
+      </label>
+      <label class="f">
+        <span data-i18n="checkOut">Trả phòng</span>
+        <input type="date" id="out-date" required>
+        <small id="out-hint"></small>
+      </label>
+      <div class="f nights-box" aria-live="polite"><span data-i18n="nightsLabel">Số đêm</span><b id="nights">–</b></div>
+      <button class="btn primary" type="submit" id="search-btn" data-i18n="searchBtn">Xem phòng trống</button>
+    </form>
+    <p class="form-error" id="search-error" role="alert"></p>
+
+    <div id="results" class="results" aria-live="polite"></div>
+
+    <!-- Bước 2: thông tin khách -->
+    <div id="guest-step" class="guest-step" hidden>
+      <div class="pick-summary" id="pick-summary"></div>
+      <form id="guest-form" novalidate>
+        <div class="grid2">
+          <label class="f"><span data-i18n="name">Họ và tên</span><input id="g-name" autocomplete="name" maxlength="80" required></label>
+          <label class="f"><span data-i18n="phone">Số điện thoại</span><input id="g-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required placeholder="0901 234 567"></label>
+          <label class="f"><span><span data-i18n="email">Email</span> <em data-i18n="optional">(không bắt buộc)</em></span><input id="g-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="ten@gmail.com"></label>
+          <div class="grid2 tight">
+            <label class="f"><span data-i18n="guests">Số khách</span><select id="g-guests"></select></label>
+            <label class="f"><span data-i18n="roomsQty">Số phòng</span><select id="g-rooms"></select></label>
+          </div>
+        </div>
+        <label class="f"><span><span data-i18n="note">Ghi chú cho khách sạn</span> <em data-i18n="optional">(không bắt buộc)</em></span>
+          <textarea id="g-note" rows="2" maxlength="500" data-i18n-ph="notePh" placeholder="Giờ đến dự kiến, cần thêm gối, đi cùng trẻ nhỏ…"></textarea></label>
+        <label class="consent"><input type="checkbox" id="g-consent" required>
+          <span><span data-i18n="consentA">Tôi đã đọc và đồng ý với</span> <a href="policy.html?p=privacy" target="_blank" rel="noopener" data-i18n="privacyLink">Chính sách bảo vệ dữ liệu cá nhân</a> <span data-i18n="consentB">và</span> <a href="policy.html?p=terms" target="_blank" rel="noopener" data-i18n="termsLink">Điều khoản đặt phòng</a>.</span></label>
+        <label class="hp" aria-hidden="true">Website<input id="g-website" tabindex="-1" autocomplete="off"></label>
+        <div class="total-row">
+          <div><span data-i18n="estTotal">Tạm tính</span><b id="g-total">–</b><small data-i18n="payAtHotel">Thanh toán tại khách sạn khi nhận phòng</small></div>
+          <div class="actions">
+            <button type="button" class="btn ghost" id="back-btn" data-i18n="back">Chọn lại phòng</button>
+            <button type="submit" class="btn primary" id="submit-btn" data-i18n="submitBtn">Gửi yêu cầu đặt phòng</button>
+          </div>
+        </div>
+        <p class="form-error" id="guest-error" role="alert"></p>
+      </form>
+    </div>
+
+    <!-- Bước 3: hoàn tất -->
+    <div id="done-step" class="done-step" hidden tabindex="-1"></div>
+  </section>
+
+  <section class="intro" id="intro" hidden>
+    <p id="intro-text"></p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title" data-i18n="howTitle">Đặt phòng diễn ra thế nào</h2>
+    <ol>
+      <li><b data-i18n="s1t">Gửi yêu cầu</b><p data-i18n="s1p">Chọn ngày và loại phòng còn trống. Phòng được giữ cho bạn ngay khi gửi.</p></li>
+      <li><b data-i18n="s2t">Khách sạn gọi xác nhận</b><p data-i18n="s2p">Nhân viên gọi vào số điện thoại bạn để lại để xác nhận đơn và trả lời câu hỏi nếu có.</p></li>
+      <li><b data-i18n="s3t">Nhận phòng, thanh toán</b><p data-i18n="s3p">Nhận phòng từ 14:00, trả phòng trước 12:00. Mang theo CCCD hoặc hộ chiếu.</p></li>
+    </ol>
+  </section>
+
+  <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+    <h2 id="rooms-title" data-i18n="roomsTitle">Loại phòng</h2>
+    <p class="muted" data-i18n="roomsSub">Giá mỗi đêm. Chọn ngày ở khung phía trên để xem phòng nào còn trống.</p>
+    <div id="room-catalog" class="catalog"></div>
+  </section>
+
+  <section class="lookup" id="lookup" aria-labelledby="lookup-title">
+    <div>
+      <h2 id="lookup-title" data-i18n="lookupTitle">Tra cứu đơn đặt phòng</h2>
+      <p class="muted" data-i18n="lookupSub">Nhập mã đặt chỗ (MS-xxxxxx) và số điện thoại đã dùng khi đặt.</p>
+    </div>
+    <form id="lookup-form" class="lookup-form" novalidate>
+      <label class="f"><span data-i18n="code">Mã đặt chỗ</span><input id="l-code" placeholder="MS-123456" autocapitalize="characters" maxlength="10"></label>
+      <label class="f"><span data-i18n="phone">Số điện thoại</span><input id="l-phone" type="tel" inputmode="tel" maxlength="16"></label>
+      <button class="btn navy" type="submit" data-i18n="lookupBtn">Tra cứu</button>
+    </form>
+    <div id="lookup-result" class="lookup-result" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-brand">
+    <img src="logo-white.png" alt="Marina Sunrise" width="120" height="86">
+    <p>Khách sạn Marina – Marina Sunrise Hotel</p>
+  </div>
+  <div class="foot-col">
+    <h3 data-i18n="address">Địa chỉ</h3>
+    <p id="f-address"></p>
+    <a id="f-map" target="_blank" rel="noopener" data-i18n="openMap">Mở bản đồ</a>
+  </div>
+  <div class="foot-col">
+    <h3 data-i18n="hotline">Hotline</h3>
+    <p id="f-hotlines"></p>
+    <h3 data-i18n="email">Email</h3>
+    <p><a id="f-email"></a></p>
+  </div>
+  <div class="foot-col">
+    <h3 data-i18n="times">Giờ nhận / trả phòng</h3>
+    <p data-i18n="timesText">Nhận phòng từ 14:00<br>Trả phòng trước 12:00</p>
+    <p id="f-social" class="social"></p>
+  </div>
+  <div class="foot-legal">
+    <div id="f-legal"></div>
+    <nav class="foot-links" aria-label="Chính sách">
+      <a href="policy.html?p=privacy" data-i18n="privacyLink">Chính sách bảo vệ dữ liệu cá nhân</a>
+      <a href="policy.html?p=terms" data-i18n="termsLink">Điều khoản đặt phòng</a>
+    </nav>
+    <a id="f-ecom" class="ecom" target="_blank" rel="noopener" hidden><img alt="Đã thông báo Bộ Công Thương" width="130"></a>
+  </div>
+</footer>
+
+<dialog id="photo-dialog" class="photo-dialog" aria-label="Ảnh">
+  <button type="button" class="pd-close" id="pd-close" aria-label="Đóng">✕</button>
+  <img id="pd-img" alt="">
+  <div class="pd-nav"><button type="button" id="pd-prev" aria-label="Ảnh trước">‹</button><span id="pd-count"></span><button type="button" id="pd-next" aria-label="Ảnh sau">›</button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

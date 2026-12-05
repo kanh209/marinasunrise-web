@@ -1,0 +1,492 @@
+/* Marina Sunrise — web đặt phòng cho khách. Không dùng thư viện ngoài. */
+(function () {
+  'use strict';
+  var C = window.MS.C;
+  var DEMO = window.MS.DEMO;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ======================= NGÔN NGỮ ======================= */
+  var T = {
+    vi: {
+      skip: 'Tới khung đặt phòng', navRooms: 'Loại phòng', navLookup: 'Tra cứu đơn', navContact: 'Liên hệ',
+      heroTitle: 'Đặt phòng trực tiếp tại Marina Sunrise',
+      heroSub: 'Chọn ngày, chọn loại phòng. Phòng được giữ ngay, khách sạn gọi xác nhận và bạn thanh toán khi nhận phòng.',
+      demo: 'Chế độ xem thử: dữ liệu mẫu, không tạo đơn thật.',
+      checkIn: 'Nhận phòng', checkOut: 'Trả phòng', nightsLabel: 'Số đêm', searchBtn: 'Xem phòng trống', searching: 'Đang tìm…',
+      from: 'Từ', to: 'trước', name: 'Họ và tên', phone: 'Số điện thoại', email: 'Email', optional: '(không bắt buộc)',
+      guests: 'Số khách', roomsQty: 'Số phòng', note: 'Ghi chú cho khách sạn', notePh: 'Giờ đến dự kiến, cần thêm gối, đi cùng trẻ nhỏ…',
+      estTotal: 'Tạm tính', payAtHotel: 'Thanh toán tại khách sạn khi nhận phòng', back: 'Chọn lại phòng',
+      submitBtn: 'Gửi yêu cầu đặt phòng', sending: 'Đang gửi…',
+      consentA: 'Tôi đã đọc và đồng ý với', consentB: 'và', privacyLink: 'Chính sách bảo vệ dữ liệu cá nhân', termsLink: 'Điều khoản đặt phòng',
+      maxGuests: function (n) { return 'Tối đa ' + n + ' khách'; }, seePhotos: function (n) { return 'Xem ' + n + ' ảnh'; },
+      howTitle: 'Đặt phòng diễn ra thế nào',
+      s1t: 'Gửi yêu cầu', s1p: 'Chọn ngày và loại phòng còn trống. Phòng được giữ cho bạn ngay khi gửi.',
+      s2t: 'Khách sạn gọi xác nhận', s2p: 'Nhân viên gọi vào số điện thoại bạn để lại để xác nhận đơn và trả lời câu hỏi nếu có.',
+      s3t: 'Nhận phòng, thanh toán', s3p: 'Nhận phòng từ 14:00, trả phòng trước 12:00. Mang theo CCCD hoặc hộ chiếu.',
+      roomsTitle: 'Loại phòng', roomsSub: 'Giá mỗi đêm. Chọn ngày ở khung phía trên để xem phòng nào còn trống.',
+      lookupTitle: 'Tra cứu đơn đặt phòng', lookupSub: 'Nhập mã đặt chỗ (MS-xxxxxx) và số điện thoại đã dùng khi đặt.',
+      code: 'Mã đặt chỗ', lookupBtn: 'Tra cứu', address: 'Địa chỉ', openMap: 'Mở bản đồ', hotline: 'Hotline',
+      times: 'Giờ nhận / trả phòng', timesText: 'Nhận phòng từ 14:00<br>Trả phòng trước 12:00',
+      resultsFor: function (n, a, b) { return 'Phòng trống ' + n + ' đêm, ' + a + ' → ' + b; },
+      perNight: '/ đêm', nightsN: function (n) { return n + ' đêm'; }, totalFor: function (n) { return 'cho ' + n + ' đêm'; },
+      pick: 'Chọn phòng này', soldOut: 'Hết phòng', left: function (n) { return 'Còn ' + n + ' phòng'; },
+      roomsCount: function (n) { return n + ' phòng'; }, fromPrice: 'từ', noRooms: 'Hiện chưa có loại phòng nào mở bán trên web. Vui lòng gọi hotline.',
+      allSold: 'Ngày này đã kín phòng. Bạn thử đổi ngày hoặc gọi hotline để được hỗ trợ.',
+      guestN: function (n) { return n + ' khách'; },
+      summary: function (o) { return '<b>' + o.type + '</b> · ' + o.prop + '<br>' + o.a + ' → ' + o.b + ' · ' + o.n + ' đêm'; },
+      doneTitle: 'Đã gửi yêu cầu, phòng đang được giữ cho bạn',
+      doneText: function (p) { return 'Khách sạn sẽ gọi số <b>' + p + '</b> trong thời gian sớm nhất để xác nhận. Vui lòng lưu lại mã đặt chỗ để tra cứu.'; },
+      doneEmail: 'Thông tin đơn đã được gửi vào email của bạn.',
+      roomType: 'Loại phòng', stay: 'Lưu trú', total: 'Tạm tính', newBooking: 'Đặt thêm phòng khác', callNow: 'Gọi khách sạn',
+      st: { 'Chờ xác nhận': 'Chờ khách sạn xác nhận', 'Đã đặt': 'Đã xác nhận', 'Đã nhận phòng': 'Đang lưu trú', 'Đã trả phòng': 'Đã trả phòng', 'Đã huỷ': 'Đã huỷ' },
+      lkRoom: 'Phòng', lkPaid: 'Đã thanh toán', lkRemain: 'Còn lại', status: 'Trạng thái', guestName: 'Khách',
+      err: {
+        NEED_DATES: 'Vui lòng chọn ngày nhận và trả phòng.', BAD_DATES: 'Ngày trả phòng phải sau ngày nhận phòng.',
+        PAST: 'Ngày nhận phòng đã qua, vui lòng chọn lại.', BAD_NAME: 'Vui lòng nhập họ tên.',
+        BAD_PHONE: 'Số điện thoại chưa đúng (10 số, vd 0901 234 567).', BAD_EMAIL: 'Email chưa đúng định dạng.',
+        NETWORK: 'Không kết nối được tới khách sạn. Kiểm tra mạng rồi thử lại, hoặc gọi hotline.',
+        LOOKUP_NEED: 'Vui lòng nhập mã đặt chỗ và số điện thoại.',
+        CONSENT: 'Vui lòng đánh dấu đồng ý Chính sách bảo vệ dữ liệu cá nhân và Điều khoản đặt phòng.'
+      }
+    },
+    en: {
+      skip: 'Skip to booking', navRooms: 'Rooms', navLookup: 'Find my booking', navContact: 'Contact',
+      heroTitle: 'Book direct at Marina Sunrise',
+      heroSub: 'Pick your dates and room type. We hold the room right away, call you to confirm, and you pay at check-in.',
+      demo: 'Preview mode: sample data, no real booking is made.',
+      checkIn: 'Check-in', checkOut: 'Check-out', nightsLabel: 'Nights', searchBtn: 'See available rooms', searching: 'Searching…',
+      from: 'From', to: 'before', name: 'Full name', phone: 'Phone number', email: 'Email', optional: '(optional)',
+      guests: 'Guests', roomsQty: 'Rooms', note: 'Note to the hotel', notePh: 'Arrival time, extra pillows, travelling with children…',
+      estTotal: 'Estimated total', payAtHotel: 'Pay at the hotel on arrival', back: 'Choose another room',
+      submitBtn: 'Send booking request', sending: 'Sending…',
+      consentA: 'I have read and agree to the', consentB: 'and the', privacyLink: 'Personal Data Protection Policy', termsLink: 'Booking Terms',
+      maxGuests: function (n) { return 'Up to ' + n + ' guests'; }, seePhotos: function (n) { return 'See ' + n + ' photos'; },
+      howTitle: 'How booking works',
+      s1t: 'Send a request', s1p: 'Choose your dates and an available room type. The room is held for you as soon as you send it.',
+      s2t: 'We call to confirm', s2p: 'Our staff call the number you leave to confirm the booking and answer any questions.',
+      s3t: 'Check in and pay', s3p: 'Check-in from 14:00, check-out by 12:00. Please bring your ID card or passport.',
+      roomsTitle: 'Room types', roomsSub: 'Prices per night. Choose dates above to see what is available.',
+      lookupTitle: 'Find my booking', lookupSub: 'Enter your booking code (MS-xxxxxx) and the phone number you booked with.',
+      code: 'Booking code', lookupBtn: 'Find booking', address: 'Address', openMap: 'Open map', hotline: 'Hotline',
+      times: 'Check-in / check-out', timesText: 'Check-in from 14:00<br>Check-out by 12:00',
+      resultsFor: function (n, a, b) { return 'Available for ' + n + (n > 1 ? ' nights' : ' night') + ', ' + a + ' → ' + b; },
+      perNight: '/ night', nightsN: function (n) { return n + (n > 1 ? ' nights' : ' night'); }, totalFor: function (n) { return 'for ' + n + (n > 1 ? ' nights' : ' night'); },
+      pick: 'Choose this room', soldOut: 'Sold out', left: function (n) { return n + (n > 1 ? ' rooms left' : ' room left'); },
+      roomsCount: function (n) { return n + (n > 1 ? ' rooms' : ' room'); }, fromPrice: 'from', noRooms: 'No rooms are open for online booking yet. Please call us.',
+      allSold: 'We are fully booked on these dates. Try other dates or call us.',
+      guestN: function (n) { return n + (n > 1 ? ' guests' : ' guest'); },
+      summary: function (o) { return '<b>' + o.type + '</b> · ' + o.prop + '<br>' + o.a + ' → ' + o.b + ' · ' + o.n + (o.n > 1 ? ' nights' : ' night'); },
+      doneTitle: 'Request sent, your room is on hold',
+      doneText: function (p) { return 'The hotel will call <b>' + p + '</b> as soon as possible to confirm. Please keep your booking code.'; },
+      doneEmail: 'The booking details have been sent to your email.',
+      roomType: 'Room type', stay: 'Stay', total: 'Estimated total', newBooking: 'Book another room', callNow: 'Call the hotel',
+      st: { 'Chờ xác nhận': 'Awaiting hotel confirmation', 'Đã đặt': 'Confirmed', 'Đã nhận phòng': 'Checked in', 'Đã trả phòng': 'Checked out', 'Đã huỷ': 'Cancelled' },
+      lkRoom: 'Room', lkPaid: 'Paid', lkRemain: 'Balance', status: 'Status', guestName: 'Guest',
+      err: {
+        NEED_DATES: 'Please choose check-in and check-out dates.', BAD_DATES: 'Check-out must be after check-in.',
+        PAST: 'That check-in date has passed.', BAD_NAME: 'Please enter your name.',
+        BAD_PHONE: 'Please enter a valid Vietnamese phone number (10 digits).', BAD_EMAIL: 'Please check your email address.',
+        NETWORK: 'Could not reach the hotel. Check your connection and try again, or call us.',
+        LOOKUP_NEED: 'Please enter your booking code and phone number.',
+        CONSENT: 'Please tick the box to agree to the Personal Data Protection Policy and Booking Terms.',
+        SOLD_OUT: 'Sorry, this room type has just sold out for your dates.', TOO_LONG: 'Online bookings are limited to 30 nights. Please call us for longer stays.',
+        TOO_FAR: 'Bookings open up to 365 days ahead.', LIMIT_PHONE: 'This phone number already has several requests waiting. Please call us.',
+        DUPLICATE: 'This request was just sent. We will call you shortly.', BUSY: 'We are receiving many requests. Please try again in a moment.',
+        CLOSED: 'Online booking is paused. Please call us.', NOT_FOUND: 'No booking matches that code and phone number.',
+        SPAM: 'That was quick! Please check your details and send again.', BAD_TYPE: 'This room type is no longer available online. Please reload the page.'
+      }
+    }
+  };
+  var saved = null; try { saved = localStorage.getItem('ms_lang'); } catch (x) {}
+  var lang = saved === 'en' ? 'en' : 'vi';   // mặc định tiếng Việt, khách bấm EN để đổi
+  var t = function (k) { return T[lang][k]; };
+  function errText(code, serverMsg) {
+    // Server trả câu tiếng Việt; khi xem tiếng Anh thì dịch theo mã lỗi
+    if (lang === 'vi') return serverMsg || T.vi.err[code] || T.vi.err.NETWORK;
+    return T.en.err[code] || T.en.err.NETWORK;
+  }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = T[lang][el.getAttribute('data-i18n')];
+      if (typeof v === 'string') el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = T[lang][el.getAttribute('data-i18n-ph')]; });
+    $('lang-btn').textContent = lang === 'vi' ? 'EN' : 'VI';
+    applyCms();
+    updateNights();
+    renderCatalog();
+    if (state.avail) renderResults();
+    if (state.pick) renderPickSummary();
+  }
+
+  /* ======================= TIỆN ÍCH ======================= */
+  var money = function (n) { return (Number(n) || 0).toLocaleString('vi-VN') + ' đ'; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function parseYmd(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(s, n) { var d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
+  function nightsBetween(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
+  function niceDate(s) {
+    var d = parseYmd(s);
+    var wd = lang === 'vi' ? ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+    return wd + ' ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
+  }
+  function cleanPhone(v) {
+    var d = String(v || '').replace(/[^\d+]/g, '');
+    if (d.indexOf('+84') === 0) d = '0' + d.slice(3); else if (d.indexOf('84') === 0 && d.length === 11) d = '0' + d.slice(2);
+    d = d.replace(/\D/g, '');
+    return /^0\d{9}$/.test(d) ? d : '';
+  }
+  function sunMark() {
+    return '<svg viewBox="0 0 120 60" aria-hidden="true"><g stroke="#F0B36A" stroke-width="3.5" stroke-linecap="round" opacity=".7">' +
+      '<line x1="60" y1="16" x2="60" y2="3"/><line x1="40" y1="22" x2="33" y2="10"/><line x1="80" y1="22" x2="87" y2="10"/>' +
+      '<line x1="26" y1="36" x2="14" y2="29"/><line x1="94" y1="36" x2="106" y2="29"/></g><path d="M28 60a32 32 0 0164 0z" fill="#F0B36A"/></svg>';
+  }
+  /** Mô tả, ảnh, tiện nghi của loại phòng: lấy từ trang quản trị (API), thiếu thì dùng ROOM_INFO trong config.js */
+  function typeMeta(key, name) {
+    var m = {};
+    if (state.cfg) state.cfg.properties.forEach(function (p) { p.types.forEach(function (ty) { if (ty.key === key) m = ty; }); });
+    var local = (C.ROOM_INFO || {})[name] || {};
+    var photos = (m.photos && m.photos.length) ? m.photos : (local.photo ? [{ full: local.photo, thumb: local.photo }] : []);
+    return { photos: photos, desc: (lang === 'en' ? (m.descEn || m.desc) : m.desc) || local[lang] || local.vi || '', amenities: m.amenities || [], capacity: m.capacity || 0, area: m.area || '' };
+  }
+  function cmsText(base) {
+    var c = (state.cfg && state.cfg.content) || {};
+    return c[base + '_' + lang] || (lang === 'en' ? '' : c[base + '_vi']) || '';
+  }
+  function applyCms() {
+    if (!state.cfg || !state.cfg.content) return;
+    document.querySelectorAll('[data-cms]').forEach(function (el) {
+      var v = cmsText(el.getAttribute('data-cms'));
+      if (v) el.textContent = v;
+    });
+    var intro = cmsText('intro'), gal = state.cfg.content.gallery || [];
+    $('intro').hidden = !intro && !gal.length;
+    $('intro-text').textContent = intro;
+    $('intro-text').hidden = !intro;
+    $('gallery').innerHTML = gal.map(function (g, i) {
+      return '<button type="button" class="g-item" data-gal="' + i + '"><img src="' + esc(g.thumb) + '" alt="" loading="lazy"></button>';
+    }).join('');
+  }
+
+  /* ---------- Xem ảnh lớn ---------- */
+  var viewer = { list: [], i: 0 };
+  function openPhotos(list, i) {
+    if (!list || !list.length) return;
+    viewer.list = list; viewer.i = i || 0; showPhoto();
+    var d = $('photo-dialog');
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function showPhoto() {
+    var p = viewer.list[viewer.i];
+    $('pd-img').src = p.full;
+    $('pd-count').textContent = (viewer.i + 1) + ' / ' + viewer.list.length;
+    $('pd-prev').hidden = $('pd-next').hidden = viewer.list.length < 2;
+  }
+  function stepPhoto(d) { viewer.i = (viewer.i + d + viewer.list.length) % viewer.list.length; showPhoto(); }
+
+  /* ======================= GỌI API ======================= */
+  function apiGet(params) {
+    if (DEMO) return Demo.get(params);
+    var q = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(C.API_URL + '?' + q, { method: 'GET', redirect: 'follow' }).then(function (r) { return r.json(); });
+  }
+  function apiPost(body) {
+    if (DEMO) return Demo.post(body);
+    // Không đặt Content-Type để trình duyệt gửi text/plain -> tránh preflight CORS với Apps Script
+    return fetch(C.API_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+
+  /* ======================= DỮ LIỆU MẪU (khi chưa có API_URL) ======================= */
+  var Demo = (function () {
+    var cfg = window.MS.demoConfig();
+    var wait = function (v) { return new Promise(function (res) { setTimeout(function () { res(v); }, 450); }); };
+    return {
+      get: function (p) {
+        if (p.api === 'config') return wait(cfg = window.MS.demoConfig());
+        if (p.api === 'availability') {
+          var n = nightsBetween(p.checkIn, p.checkOut);
+          return wait({ ok: true, enabled: true, checkIn: p.checkIn, checkOut: p.checkOut, nights: n, properties: cfg.properties.map(function (pr, i) {
+            return { id: pr.id, name: pr.name, address: pr.address, types: pr.types.map(function (ty, j) {
+              var av = [5, 1, 0, 2][(i * 3 + j) % 4];
+              return { key: ty.key, name: ty.name, rooms: ty.rooms, available: av, pricePerNight: ty.priceFrom, samePrice: true, amount: ty.priceFrom * n };
+            }) };
+          }) });
+        }
+        if (p.api === 'lookup') return wait({ ok: true, code: String(p.code).toUpperCase(), status: 'Chờ xác nhận', name: 'Nguyễn Văn A', propertyName: 'Marina Hotel', typeName: 'Phòng đôi', room: '', checkIn: ymd(new Date()) + ' 14:00', checkOut: addDays(ymd(new Date()), 2) + ' 12:00', total: 900000, paid: 0, remaining: 900000 });
+        return wait({ ok: false, code: 'BAD_REQUEST' });
+      },
+      post: function (b) {
+        return wait({ ok: true, code: 'MS-' + String(Date.now()).slice(-6), codes: ['MS-' + String(Date.now()).slice(-6)], typeName: b.roomType,
+          checkIn: b.checkIn, checkOut: b.checkOut, nights: nightsBetween(b.checkIn, b.checkOut), qty: b.rooms, total: state.pick.type.pricePerNight * nightsBetween(b.checkIn, b.checkOut) * b.rooms, emailSent: !!b.email });
+      }
+    };
+  })();
+
+  /* ======================= TRẠNG THÁI ======================= */
+  var state = { cfg: null, avail: null, pick: null, formShownAt: 0 };
+
+  function updateNights() {
+    var a = $('in-date').value, b = $('out-date').value;
+    var n = a && b ? nightsBetween(a, b) : 0;
+    $('nights').textContent = n > 0 ? n : '–';
+    var ci = (state.cfg && state.cfg.checkinTime) || '14:00', co = (state.cfg && state.cfg.checkoutTime) || '12:00';
+    $('in-hint').textContent = a ? t('from') + ' ' + ci + ', ' + niceDate(a) : '';
+    $('out-hint').textContent = b ? (lang === 'vi' ? 'Trước ' : 'By ') + co + ', ' + niceDate(b) : '';
+  }
+
+  function initDates(today) {
+    var inEl = $('in-date'), outEl = $('out-date');
+    inEl.min = today;
+    inEl.max = addDays(today, (state.cfg && state.cfg.maxDaysAhead) || 365);
+    if (!inEl.value || inEl.value < today) inEl.value = today;
+    outEl.min = addDays(inEl.value, 1);
+    if (!outEl.value || outEl.value <= inEl.value) outEl.value = addDays(inEl.value, 1);
+    updateNights();
+  }
+
+  /* ---------- Danh mục loại phòng (phần giới thiệu) ---------- */
+  function renderCatalog() {
+    var box = $('room-catalog');
+    if (!state.cfg) { box.innerHTML = '<div class="skeleton"></div>'; return; }
+    var items = [];
+    state.cfg.properties.forEach(function (p) {
+      p.types.forEach(function (ty) { items.push({ p: p, ty: ty }); });
+    });
+    if (!items.length) { box.innerHTML = '<p class="muted">' + t('noRooms') + '</p>'; return; }
+    var multi = state.cfg.properties.length > 1;
+    box.innerHTML = items.map(function (it) {
+      var m = typeMeta(it.ty.key, it.ty.name);
+      var img = m.photos.length ? '<img src="' + esc(m.photos[0].thumb) + '" alt="' + esc(it.ty.name) + '" loading="lazy">' : sunMark();
+      var facts = [];
+      if (multi) facts.push(esc(it.p.name));
+      if (m.capacity) facts.push(t('maxGuests')(m.capacity));
+      if (m.area) facts.push(esc(m.area));
+      return '<article class="cat-item">' +
+        (m.photos.length ? '<button type="button" class="img" data-key="' + esc(it.ty.key) + '" aria-label="' + esc(t('seePhotos')(m.photos.length)) + '">' + img +
+          (m.photos.length > 1 ? '<span class="pc">' + esc(t('seePhotos')(m.photos.length)) + '</span>' : '') + '</button>' : '<div class="img">' + img + '</div>') +
+        '<h3>' + esc(it.ty.name) + '</h3>' +
+        (facts.length ? '<p class="meta">' + facts.join(' · ') + '</p>' : '') +
+        (m.desc ? '<p class="desc">' + esc(m.desc) + '</p>' : '') +
+        (m.amenities.length ? '<ul class="amen">' + m.amenities.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
+        '<p class="from">' + (it.ty.priceFrom !== it.ty.priceTo ? t('fromPrice') + ' ' : '') + money(it.ty.priceFrom) + ' <span class="per">' + t('perNight') + '</span></p></article>';
+    }).join('');
+  }
+
+  /* ---------- Tìm phòng trống ---------- */
+  function search(e) {
+    if (e) e.preventDefault();
+    var a = $('in-date').value, b = $('out-date').value, errEl = $('search-error');
+    errEl.textContent = '';
+    if (!a || !b) { errEl.textContent = T[lang].err.NEED_DATES; return; }
+    if (nightsBetween(a, b) < 1) { errEl.textContent = T[lang].err.BAD_DATES; return; }
+    hideGuestStep();
+    var btn = $('search-btn');
+    btn.disabled = true; btn.textContent = t('searching');
+    $('results').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+    apiGet({ api: 'availability', checkIn: a, checkOut: b }).then(function (res) {
+      if (!res.ok) { $('results').innerHTML = ''; errEl.textContent = errText(res.code, res.message); return; }
+      state.avail = res;
+      renderResults();
+    }).catch(function () {
+      $('results').innerHTML = ''; errEl.textContent = errText('NETWORK');
+    }).then(function () { btn.disabled = false; btn.textContent = t('searchBtn'); });
+  }
+
+  function renderResults() {
+    var r = state.avail, box = $('results');
+    if (!r) { box.innerHTML = ''; return; }
+    var any = false, multi = r.properties.length > 1;
+    var html = '<h3>' + esc(t('resultsFor')(r.nights, niceDate(r.checkIn), niceDate(r.checkOut))) + '</h3>';
+    r.properties.forEach(function (p, pi) {
+      if (multi) html += '<p class="prop-name">' + esc(p.name) + (p.address ? ' · ' + esc(p.address) : '') + '</p>';
+      p.types.forEach(function (ty, ti) {
+        var info = typeMeta(ty.key, ty.name);
+        var sold = ty.available <= 0;
+        if (!sold) any = true;
+        var thumb = info.photos.length ? '<img class="thumb" src="' + esc(info.photos[0].thumb) + '" alt="" loading="lazy">' : '<div class="thumb ph">' + sunMark() + '</div>';
+        var cls = sold ? 'none' : ty.available <= 2 ? 'low' : '';
+        html += '<div class="type-row' + (sold ? ' sold' : '') + '">' + thumb +
+          '<div><h4>' + esc(ty.name) + '</h4>' + (info.desc ? '<p class="desc">' + esc(info.desc) + '</p>' : '') +
+          '<span class="avail ' + cls + '">' + (sold ? t('soldOut') : t('left')(ty.available)) + '</span></div>' +
+          '<div class="price"><div><span class="per">' + (ty.samePrice ? '' : t('fromPrice') + ' ') + money(ty.pricePerNight) + ' ' + t('perNight') + '</span>' +
+          '<span class="amt">' + money(ty.amount) + '</span><span class="per">' + t('totalFor')(r.nights) + '</span></div>' +
+          (sold ? '' : '<button class="btn primary" type="button" data-p="' + pi + '" data-t="' + ti + '">' + t('pick') + '</button>') +
+          '</div></div>';
+      });
+    });
+    if (!any) html += '<p class="form-error">' + t('allSold') + '</p>';
+    box.innerHTML = html;
+  }
+
+  /* ---------- Bước thông tin khách ---------- */
+  function choose(pi, ti) {
+    var p = state.avail.properties[pi], ty = p.types[ti];
+    state.pick = { prop: p, type: ty, checkIn: state.avail.checkIn, checkOut: state.avail.checkOut, nights: state.avail.nights };
+    var maxRooms = Math.min(ty.available, (state.cfg && state.cfg.maxRooms) || 3);
+    $('g-rooms').innerHTML = Array.from({ length: maxRooms }, function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('');
+    $('g-guests').innerHTML = Array.from({ length: 12 }, function (_, i) { return '<option value="' + (i + 1) + '"' + (i === 1 ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('');
+    renderPickSummary();
+    $('results').hidden = true;
+    $('search-form').hidden = true;
+    $('guest-step').hidden = false;
+    $('guest-error').textContent = '';
+    state.formShownAt = Date.now();
+    $('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { $('g-name').focus({ preventScroll: true }); }, 350);
+  }
+  function renderPickSummary() {
+    var k = state.pick;
+    $('pick-summary').innerHTML = t('summary')({ type: esc(k.type.name), prop: esc(k.prop.name), a: niceDate(k.checkIn), b: niceDate(k.checkOut), n: k.nights });
+    updateTotal();
+  }
+  function updateTotal() {
+    if (!state.pick) return;
+    var qty = Number($('g-rooms').value) || 1;
+    $('g-total').textContent = money(state.pick.type.amount * qty);
+  }
+  function hideGuestStep() {
+    $('guest-step').hidden = true; $('done-step').hidden = true;
+    $('results').hidden = false; $('search-form').hidden = false;
+  }
+
+  function submitBooking(e) {
+    e.preventDefault();
+    var errEl = $('guest-error'); errEl.textContent = '';
+    var name = $('g-name').value.trim(), phone = cleanPhone($('g-phone').value), email = $('g-email').value.trim();
+    ['g-name', 'g-phone', 'g-email'].forEach(function (id) { $(id).removeAttribute('aria-invalid'); });
+    var bad = function (id, code) { $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); errEl.textContent = T[lang].err[code]; };
+    if (name.length < 2) return bad('g-name', 'BAD_NAME');
+    if (!phone) return bad('g-phone', 'BAD_PHONE');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad('g-email', 'BAD_EMAIL');
+    if (!$('g-consent').checked) { $('g-consent').focus(); errEl.textContent = T[lang].err.CONSENT; return; }
+
+    var k = state.pick;
+    var body = {
+      action: 'create', propertyId: k.prop.id, roomType: k.type.name, checkIn: k.checkIn, checkOut: k.checkOut,
+      rooms: Number($('g-rooms').value) || 1, guests: Number($('g-guests').value) || 1,
+      name: name, phone: phone, email: email, note: $('g-note').value.trim(),
+      hp: $('g-website').value, t: Date.now() - state.formShownAt, lang: lang, consent: $('g-consent').checked === true
+    };
+    var btn = $('submit-btn');
+    btn.disabled = true; btn.textContent = t('sending');
+    apiPost(body).then(function (res) {
+      if (!res.ok) {
+        errEl.textContent = errText(res.code, res.message);
+        if (res.code === 'SOLD_OUT') { state.avail = null; }
+        return;
+      }
+      showDone(res, phone);
+    }).catch(function () { errEl.textContent = errText('NETWORK'); })
+      .then(function () { btn.disabled = false; btn.textContent = t('submitBtn'); });
+  }
+
+  function showDone(res, phone) {
+    var k = state.pick;
+    var tel = window.MS.contact(state.cfg).hotlines[0] || '';
+    $('guest-step').hidden = true;
+    var d = $('done-step');
+    d.innerHTML = '<div class="mark">' + sunMark() + '</div><h3>' + t('doneTitle') + '</h3>' +
+      '<div class="code">' + esc(res.codes.join(' · ')) + '</div>' +
+      '<p>' + t('doneText')(esc(phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'))) + (res.emailSent ? ' ' + t('doneEmail') : '') + '</p>' +
+      '<dl><dt>' + t('roomType') + '</dt><dd>' + esc(k.type.name) + (res.qty > 1 ? ' × ' + res.qty : '') + ' · ' + esc(k.prop.name) + '</dd>' +
+      '<dt>' + t('stay') + '</dt><dd>' + niceDate(res.checkIn) + ' → ' + niceDate(res.checkOut) + ' (' + t('nightsN')(res.nights) + ')</dd>' +
+      '<dt>' + t('total') + '</dt><dd>' + money(res.total) + '</dd></dl>' +
+      '<div class="actions"><a class="btn peach" href="tel:' + tel.replace(/\s/g, '') + '">' + t('callNow') + '</a>' +
+      '<button class="btn ghost" type="button" id="again-btn">' + t('newBooking') + '</button></div>';
+    d.hidden = false;
+    d.focus();
+    $('again-btn').onclick = function () {
+      state.pick = null; $('guest-form').reset(); hideGuestStep(); search();
+    };
+  }
+
+  /* ---------- Tra cứu đơn ---------- */
+  function lookup(e) {
+    e.preventDefault();
+    var code = $('l-code').value.trim(), phone = cleanPhone($('l-phone').value), box = $('lookup-result');
+    if (!code || !phone) { box.innerHTML = '<p class="form-error">' + T[lang].err.LOOKUP_NEED + '</p>'; return; }
+    box.innerHTML = '<div class="skeleton"></div>';
+    apiGet({ api: 'lookup', code: code, phone: phone }).then(function (r) {
+      if (!r.ok) { box.innerHTML = '<p class="form-error">' + esc(errText(r.code, r.message)) + '</p>'; return; }
+      var cls = { 'Chờ xác nhận': 'pending', 'Đã đặt': 'booked', 'Đã nhận phòng': 'in', 'Đã trả phòng': 'out', 'Đã huỷ': 'cancel' }[r.status] || 'out';
+      var f = function (s) { var p = String(s).split(' '); return niceDate(p[0]) + (p[1] ? ' ' + p[1] : ''); };
+      box.innerHTML = '<div class="lk-card"><span class="badge ' + cls + '">' + esc(T[lang].st[r.status] || r.status) + '</span>' +
+        '<div>' + t('code') + '<b>' + esc(r.code) + '</b></div>' +
+        '<div>' + t('guestName') + '<b>' + esc(r.name) + '</b></div>' +
+        '<div>' + t('roomType') + '<b>' + esc(r.typeName || '—') + (r.room ? ' · ' + t('lkRoom') + ' ' + esc(r.room) : '') + '</b></div>' +
+        '<div>' + t('stay') + '<b>' + f(r.checkIn) + ' → ' + f(r.checkOut) + '</b></div>' +
+        '<div>' + t('total') + '<b>' + money(r.total) + '</b></div>' +
+        (r.paid > 0 ? '<div>' + t('lkPaid') + '<b>' + money(r.paid) + '</b></div><div>' + t('lkRemain') + '<b>' + money(r.remaining) + '</b></div>' : '') +
+        '</div>';
+    }).catch(function () { box.innerHTML = '<p class="form-error">' + errText('NETWORK') + '</p>'; });
+  }
+
+  /* ======================= KHỞI ĐỘNG ======================= */
+  function init() {
+    window.MS.fillFooter(null);
+    if (DEMO) $('demo-note').hidden = false;
+    initDates(ymd(new Date()));
+    renderCatalog();
+    applyLang();
+
+    $('in-date').addEventListener('change', function () {
+      var a = this.value;
+      if (!a) return;
+      $('out-date').min = addDays(a, 1);
+      if (!$('out-date').value || $('out-date').value <= a) $('out-date').value = addDays(a, 1);
+      updateNights();
+    });
+    $('out-date').addEventListener('change', updateNights);
+    $('search-form').addEventListener('submit', search);
+    $('results').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-p]');
+      if (b) choose(+b.dataset.p, +b.dataset.t);
+    });
+    $('g-rooms').addEventListener('change', updateTotal);
+    $('room-catalog').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-key]');
+      if (b) { var k = b.dataset.key; openPhotos(typeMeta(k, '').photos, 0); }
+    });
+    $('gallery').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-gal]');
+      if (b) openPhotos(state.cfg.content.gallery, +b.dataset.gal);
+    });
+    $('pd-close').addEventListener('click', function () { $('photo-dialog').close(); });
+    $('pd-prev').addEventListener('click', function () { stepPhoto(-1); });
+    $('pd-next').addEventListener('click', function () { stepPhoto(1); });
+    $('photo-dialog').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!$('photo-dialog').open) return;
+      if (e.key === 'ArrowLeft') stepPhoto(-1); else if (e.key === 'ArrowRight') stepPhoto(1);
+    });
+    $('back-btn').addEventListener('click', function () { hideGuestStep(); if (!state.avail) search(); });
+    $('guest-form').addEventListener('submit', submitBooking);
+    $('lookup-form').addEventListener('submit', lookup);
+    $('lang-btn').addEventListener('click', function () {
+      lang = lang === 'vi' ? 'en' : 'vi';
+      try { localStorage.setItem('ms_lang', lang); } catch (x) {}
+      applyLang();
+    });
+
+    (DEMO ? apiGet({ api: 'config' }) : window.MS.getConfig()).then(function (cfg) {
+      if (!cfg.ok) throw new Error(cfg.message);
+      state.cfg = cfg;
+      initDates(cfg.today || ymd(new Date()));
+      window.MS.fillFooter(cfg);
+      applyCms();
+      renderCatalog();
+      if (!cfg.enabled) {
+        var n = $('closed-note');
+        n.textContent = lang === 'vi' ? 'Hiện chưa nhận đặt phòng trực tuyến. Để đặt phòng, vui lòng gọi hotline ' + window.MS.contact(cfg).hotlines.join(' – ') + '.' : 'Online booking is not open at the moment. Please call ' + window.MS.contact(cfg).hotlines.join(' – ') + ' to book.';
+        n.hidden = false;
+        $('search-btn').disabled = true;
+      }
+    }).catch(function () {
+      state.cfg = { properties: [] };
+      $('room-catalog').innerHTML = '<p class="form-error">' + errText('NETWORK') + '</p>';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();
