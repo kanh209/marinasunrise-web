@@ -102,3 +102,21 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
   .search { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .search .f small { margin-top: -2px; }
 }
+
+/* ---------- v11.2: menu cố định + nút Trang chủ ---------- */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background-color .25s ease, box-shadow .25s ease, padding .25s ease; }
+.top.scrolled { background: var(--navy); box-shadow: 0 2px 14px rgba(13, 22, 45, .25); padding-top: 10px; padding-bottom: 10px; }
+.top.solid { position: sticky; top: 0; background: var(--navy); }
+.top.solid.scrolled { background: var(--navy); }
+html { scroll-padding-top: 84px; }
+.btn-home { display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-size: 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 6px 14px 6px 11px; white-space: nowrap; }
+.btn-home svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-home:hover { border-color: var(--peach); color: var(--peach); }
+.btn-book { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }
+@media (max-width: 560px) {
+  .top.solid { gap: 10px; }
+  .top.solid .brand span { display: none; }
+  .top.solid .top-actions { gap: 6px; }
+  .btn-home { padding: 6px 11px 6px 9px; font-size: 13px; }
+}
