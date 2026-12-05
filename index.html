@@ -8,13 +8,18 @@
 <meta property="og:title" content="Marina Sunrise Hotel – Đặt phòng trực tiếp">
 <meta property="og:description" content="Xem phòng trống và giữ phòng ngay. Khách sạn gọi xác nhận, thanh toán khi nhận phòng.">
 <meta name="theme-color" content="#22355E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://online.gov.vn https://*.online.gov.vn; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://online.gov.vn https://*.online.gov.vn; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="blog.css">
+<link rel="canonical" href="https://marinasunrise.vn/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marinasunrise.vn/">
+<!--PRE:JSONLD--><!--/PRE:JSONLD-->
 </head>
 <body>
 <a class="skip" href="#booking" data-i18n="skip">Tới khung đặt phòng</a>
@@ -27,6 +32,7 @@
   <nav class="nav" aria-label="Chính">
     <a href="#rooms" data-i18n="navRooms">Loại phòng</a>
     <a href="#lookup" data-i18n="navLookup">Tra cứu đơn</a>
+    <a href="/cam-nang/" id="nav-guide" hidden>Cẩm nang</a>
     <a href="#contact" data-i18n="navContact">Liên hệ</a>
   </nav>
   <div class="top-actions">
@@ -130,6 +136,14 @@
     <div id="room-catalog" class="catalog"></div>
   </section>
 
+  <section class="guide" id="guide" hidden aria-labelledby="guide-title">
+    <div class="guide-head">
+      <h2 id="guide-title">Cẩm nang du lịch</h2>
+      <a href="/cam-nang/">Xem tất cả bài viết</a>
+    </div>
+    <div class="post-grid" id="guide-grid"></div>
+  </section>
+
   <section class="lookup" id="lookup" aria-labelledby="lookup-title">
     <div>
       <h2 id="lookup-title" data-i18n="lookupTitle">Tra cứu đơn đặt phòng</h2>
@@ -184,5 +198,6 @@
 <script src="config.js"></script>
 <script src="common.js"></script>
 <script src="app.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>
