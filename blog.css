@@ -79,3 +79,26 @@ main.post { max-width: 760px; padding-top: 28px; padding-bottom: 72px; }
   .post-body { font-size: 17px; }
   .post-cta { padding: 22px 20px; }
 }
+
+/* ---------- v11.1: sửa hiển thị ---------- */
+/* Mặt trời: phần thân kéo dài xuống dưới đường sóng để không lộ mép cắt phẳng */
+.sun { bottom: -9px; }
+/* Ô ngày không tràn khung (iPhone hiển thị ngày dạng chữ dài) */
+.search { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 110px auto; }
+.f { min-width: 0; }
+input, select, textarea { min-width: 0; max-width: 100%; }
+input[type="date"] { display: block; text-align: left; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+@supports (-webkit-touch-callout: none) {
+  input[type="date"] { -webkit-appearance: none; appearance: none; line-height: 24px; }
+}
+@media (max-width: 860px) {
+  .search { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .sun { bottom: -21px; }
+}
+@media (max-width: 480px) {
+  .search { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .search .f small { margin-top: -2px; }
+}
