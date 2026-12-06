@@ -8,7 +8,7 @@ window.MARINA_CONFIG = {
 
   // Các thông tin dưới đây chỉ dùng dự phòng khi chưa tải được nội dung từ trang quản trị (mục Website).
   HOTEL_NAME: 'Marina Sunrise Hotel',
-  ADDRESS: 'Nguyễn Thái Học, Cát Tiến, Quy Nhơn, Bình Định',
+  ADDRESS: 'Nguyễn Thái Học, Cát Tiến, Gia Lai (cũ: Cát Tiến, Bình Định)',
   HOTLINES: ['0941 710 046', '0985 744 818'],
   EMAIL: 'marinasunrise.vn@gmail.com',
   MAP_URL: 'https://www.google.com/maps/search/?api=1&query=Marina+Sunrise+Hotel+C%C3%A1t+Ti%E1%BA%BFn',

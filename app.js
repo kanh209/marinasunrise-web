@@ -42,6 +42,11 @@
       lkRoom: 'Phòng', lkPaid: 'Đã thanh toán', lkRemain: 'Còn lại', status: 'Trạng thái', guestName: 'Khách',
       navGuide: 'Cẩm nang', guideTitle: 'Cẩm nang du lịch', guideAll: 'Xem tất cả bài viết',
       guestsRoom: 'Khách / phòng', guestLimit: function (n, r) { return 'Tối đa ' + n + ' khách cho ' + r + ' phòng loại này.'; },
+      kidPolicy: function () { return 'Bé dưới 12 tuổi ngủ chung giường với bố mẹ không tính vào số khách và miễn phí (mỗi giường 1 bé).'; },
+      kidCap: function (b) { return '+ ' + b + ' bé dưới 12 tuổi miễn phí'; },
+      kidsN: function (n) { return n + ' trẻ em'; },
+      holidayNote: function (h) { return 'Giá đã bao gồm phụ thu ngày lễ (' + h + ').'; },
+      avgNight: 'trung bình',
       datesChanged: 'Bạn vừa đổi ngày. Bấm "Xem phòng trống" để xem giá và phòng cho ngày mới.',
       copyCode: 'Sao chép mã', copied: 'Đã sao chép', lookupThis: 'Tra cứu đơn này',
       changeHow: function (tel) { return 'Muốn đổi ngày hoặc huỷ? Gọi <a href="tel:' + tel.replace(/\s/g, '') + '">' + tel + '</a>. Website không thu tiền trước nên huỷ không mất phí.'; },
@@ -49,7 +54,8 @@
       err: {
         NEED_DATES: 'Vui lòng chọn ngày nhận và trả phòng.', BAD_DATES: 'Ngày trả phòng phải sau ngày nhận phòng.',
         PAST: 'Ngày nhận phòng đã qua, vui lòng chọn lại.', BAD_NAME: 'Vui lòng nhập họ tên.',
-        BAD_PHONE: 'Số điện thoại chưa đúng (10 số, vd 0901 234 567).', BAD_EMAIL: 'Email chưa đúng định dạng.',
+        BAD_PHONE: 'Số điện thoại chưa đúng (10 số, vd 0901 234 567). Số nước ngoài ghi kèm mã quốc gia, vd +44 7700 900123.', BAD_EMAIL: 'Email chưa đúng định dạng.',
+        TOO_MANY_KIDS: 'Mỗi giường chỉ kèm được 1 bé dưới 12 tuổi. Hãy thêm phòng hoặc gọi hotline.',
         NETWORK: 'Không kết nối được tới khách sạn. Kiểm tra mạng rồi thử lại, hoặc gọi hotline.',
         LOOKUP_NEED: 'Vui lòng nhập mã đặt chỗ và số điện thoại.',
         LOOKUP_FORMAT: 'Mã đặt chỗ gồm MS- và 6 chữ số, ví dụ MS-123456. Vui lòng kiểm tra lại.',
@@ -94,6 +100,11 @@
       lkRoom: 'Room', lkPaid: 'Paid', lkRemain: 'Balance', status: 'Status', guestName: 'Guest',
       navGuide: 'Travel guide', guideTitle: 'Travel guide (in Vietnamese)', guideAll: 'All articles',
       guestsRoom: 'Guests / rooms', guestLimit: function (n, r) { return 'Up to ' + n + ' guests for ' + r + (r > 1 ? ' rooms' : ' room') + ' of this type.'; },
+      kidPolicy: function () { return 'Children under 12 sharing a bed with parents stay free and are not counted (one child per bed).'; },
+      kidCap: function (b) { return '+ ' + b + (b > 1 ? ' children' : ' child') + ' under 12 free'; },
+      kidsN: function (n) { return n + (n > 1 ? ' children' : ' child'); },
+      holidayNote: function (h) { return 'Price includes the holiday surcharge (' + h + ').'; },
+      avgNight: 'avg.',
       datesChanged: 'You changed the dates. Tap "See available rooms" to see rooms and prices for the new dates.',
       copyCode: 'Copy code', copied: 'Copied', lookupThis: 'View this booking',
       changeHow: function (tel) { return 'Need to change or cancel? Call <a href="tel:' + tel.replace(/\s/g, '') + '">' + tel + '</a>. Nothing is charged online, so cancelling is free.'; },
@@ -101,7 +112,8 @@
       err: {
         NEED_DATES: 'Please choose check-in and check-out dates.', BAD_DATES: 'Check-out must be after check-in.',
         PAST: 'That check-in date has passed.', BAD_NAME: 'Please enter your name.',
-        BAD_PHONE: 'Please enter a valid Vietnamese phone number (10 digits).', BAD_EMAIL: 'Please check your email address.',
+        BAD_PHONE: 'Please check your phone number. For non-Vietnamese numbers, include the country code, e.g. +44 7700 900123.', BAD_EMAIL: 'Please check your email address.',
+        TOO_MANY_KIDS: 'Only one child under 12 per bed. Please add a room or call us.',
         NETWORK: 'Could not reach the hotel. Check your connection and try again, or call us.',
         LOOKUP_NEED: 'Please enter your booking code and phone number.',
         LOOKUP_FORMAT: 'A booking code looks like MS-123456 (MS- and 6 digits). Please check it.',
@@ -167,12 +179,16 @@
     var wd = lang === 'vi' ? ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
     return wd + ' ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
   }
+  /* SĐT Việt Nam -> 0xxxxxxxxx; số nước ngoài có mã quốc gia -> +44… (giống máy chủ) */
   function cleanPhone(v) {
     var d = String(v || '').replace(/[^\d+]/g, '');
+    if (d.indexOf('0084') === 0) d = '+84' + d.slice(4); else if (d.indexOf('00') === 0) d = '+' + d.slice(2);
     if (d.indexOf('+84') === 0) d = '0' + d.slice(3); else if (d.indexOf('84') === 0 && d.length === 11) d = '0' + d.slice(2);
+    if (d.charAt(0) === '+') { var intl = '+' + d.slice(1).replace(/\D/g, ''); return /^\+[1-9]\d{6,14}$/.test(intl) ? intl : ''; }
     d = d.replace(/\D/g, '');
     return /^0\d{9}$/.test(d) ? d : '';
   }
+  function prettyPhone(p) { return p.charAt(0) === '+' ? p : p.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'); }
   function sunMark() {
     return '<svg viewBox="0 0 120 60" aria-hidden="true"><g stroke="#F0B36A" stroke-width="3.5" stroke-linecap="round" opacity=".7">' +
       '<line x1="60" y1="16" x2="60" y2="3"/><line x1="40" y1="22" x2="33" y2="10"/><line x1="80" y1="22" x2="87" y2="10"/>' +
@@ -184,7 +200,7 @@
     if (state.cfg) state.cfg.properties.forEach(function (p) { p.types.forEach(function (ty) { if (ty.key === key) m = ty; }); });
     var local = (C.ROOM_INFO || {})[name] || {};
     var photos = (m.photos && m.photos.length) ? m.photos : (local.photo ? [{ full: local.photo, thumb: local.photo }] : []);
-    return { photos: photos, desc: (lang === 'en' ? (m.descEn || m.desc) : m.desc) || local[lang] || local.vi || '', amenities: m.amenities || [], capacity: m.capacity || 0, area: m.area || '' };
+    return { photos: photos, desc: (lang === 'en' ? (m.descEn || m.desc) : m.desc) || local[lang] || local.vi || '', amenities: m.amenities || [], capacity: m.capacity || 0, area: m.area || '', beds: m.beds || 1 };
   }
   function cmsText(base) {
     var c = (state.cfg && state.cfg.content) || {};
@@ -245,7 +261,7 @@
           return wait({ ok: true, enabled: true, checkIn: p.checkIn, checkOut: p.checkOut, nights: n, properties: cfg.properties.map(function (pr, i) {
             return { id: pr.id, name: pr.name, address: pr.address, types: pr.types.map(function (ty, j) {
               var av = [5, 1, 0, 2][(i * 3 + j) % 4];
-              return { key: ty.key, name: ty.name, rooms: ty.rooms, available: av, pricePerNight: ty.priceFrom, samePrice: true, amount: ty.priceFrom * n };
+              return { key: ty.key, name: ty.name, rooms: ty.rooms, available: av, pricePerNight: ty.priceFrom, samePrice: true, amount: ty.priceFrom * n, beds: ty.beds || 1 };
             }) };
           }) });
         }
@@ -296,7 +312,7 @@
       var img = m.photos.length ? '<img src="' + esc(m.photos[0].thumb) + '" alt="' + esc(tr(it.ty.name)) + '" loading="lazy">' : sunMark();
       var facts = [];
       if (multi) facts.push(esc(it.p.name));
-      if (m.capacity) facts.push(t('maxGuests')(m.capacity));
+      if (m.capacity) facts.push(t('maxGuests')(m.capacity) + ' ' + t('kidCap')(m.beds));
       if (m.area) facts.push(esc(m.area));
       return '<article class="cat-item">' +
         (m.photos.length ? '<button type="button" class="img" data-key="' + esc(it.ty.key) + '" aria-label="' + esc(t('seePhotos')(m.photos.length)) + '">' + img +
@@ -381,12 +397,14 @@
         if (!sold) any = true;
         var thumb = info.photos.length ? '<img class="thumb" src="' + esc(info.photos[0].thumb) + '" alt="" loading="lazy">' : '<div class="thumb ph">' + sunMark() + '</div>';
         var cls = sold ? 'none' : ty.available <= 2 ? 'low' : '';
+        var base = ty.pricePerNight * r.nights, avg = Math.round(ty.amount / r.nights / 1000) * 1000;   // v13: giá ngày đặc biệt
         html += '<div class="type-row' + (sold ? ' sold' : '') + '">' + thumb +
-          '<div><h4>' + esc(tr(ty.name)) + '</h4>' + (info.capacity ? '<p class="cap">' + esc(t('maxGuests')(info.capacity)) + ' / ' + (lang === 'vi' ? 'phòng' : 'room') + '</p>' : '') +
+          '<div><h4>' + esc(tr(ty.name)) + '</h4>' + (info.capacity ? '<p class="cap">' + esc(t('maxGuests')(info.capacity)) + ' / ' + (lang === 'vi' ? 'phòng' : 'room') + ' ' + esc(t('kidCap')(ty.beds || info.beds)) + '</p>' : '') +
           (info.desc ? '<p class="desc">' + esc(lang === 'en' && info.descEn ? info.descEn : info.desc) + '</p>' : '') +
           '<span class="avail ' + cls + '">' + (sold ? t('soldOut') : t('left')(ty.available)) + '</span></div>' +
-          '<div class="price"><div><span class="per">' + (ty.samePrice ? '' : t('fromPrice') + ' ') + money(ty.pricePerNight) + ' ' + t('perNight') + '</span>' +
-          '<span class="amt">' + money(ty.amount) + '</span><span class="per">' + t('totalFor')(r.nights) + '</span></div>' +
+          '<div class="price"><div><span class="per">' + (ty.samePrice ? '' : t('fromPrice') + ' ') + (ty.amount !== base ? t('avgNight') + ' ' + money(avg) : money(ty.pricePerNight)) + ' ' + t('perNight') + '</span>' +
+          '<span class="amt">' + money(ty.amount) + '</span><span class="per">' + t('totalFor')(r.nights) + '</span>' +
+          (ty.holiday && !sold ? '<span class="holiday-note">' + esc(t('holidayNote')(ty.holiday)) + '</span>' : '') + '</div>' +
           (sold ? '' : '<button class="btn primary" type="button" data-p="' + pi + '" data-t="' + ti + '">' + t('pick') + '</button>') +
           '</div></div>';
       });
@@ -401,7 +419,7 @@
       invalidateResults(false); $('search-error').textContent = T[lang].err.STALE; return;
     }
     var p = state.avail.properties[pi], ty = p.types[ti];
-    state.pick = { prop: p, type: ty, cap: typeMeta(ty.key, ty.name).capacity || 0, checkIn: state.avail.checkIn, checkOut: state.avail.checkOut, nights: state.avail.nights };
+    state.pick = { prop: p, type: ty, cap: typeMeta(ty.key, ty.name).capacity || 0, beds: ty.beds || typeMeta(ty.key, ty.name).beds || 1, checkIn: state.avail.checkIn, checkOut: state.avail.checkOut, nights: state.avail.nights };
     saveStay();
     var maxRooms = Math.min(ty.available, (state.cfg && state.cfg.maxRooms) || 3);
     $('g-rooms').innerHTML = Array.from({ length: maxRooms }, function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('');
@@ -425,6 +443,8 @@
     if (!state.pick) return;
     var qty = Number($('g-rooms').value) || 1;
     $('g-total').textContent = money(state.pick.type.amount * qty);
+    var hn = $('g-holiday');
+    if (hn) { hn.textContent = state.pick.type.holiday ? t('holidayNote')(state.pick.type.holiday) : ''; hn.hidden = !state.pick.type.holiday; }
   }
   /* QA-03: số khách tối đa = sức chứa mỗi phòng × số phòng */
   function updateGuestLimit(prefer) {
@@ -435,7 +455,7 @@
     var sel = Math.min(cur, max);
     $('g-guests').innerHTML = Array.from({ length: max }, function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === sel ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('');
     var hint = $('g-guest-hint');
-    if (hint) hint.textContent = cap ? t('guestLimit')(max, qty) + (cur > max ? ' ' + (lang === 'vi' ? 'Đã giảm số khách cho phù hợp.' : 'Guests reduced to fit.') : '') : '';
+    if (hint) hint.textContent = (cap ? t('guestLimit')(max, qty) + (cur > max ? ' ' + (lang === 'vi' ? 'Đã giảm số khách cho phù hợp.' : 'Guests reduced to fit.') : '') + ' ' : '') + t('kidPolicy')();
   }
   function hideGuestStep() {
     $('guest-step').hidden = true; $('done-step').hidden = true;
@@ -486,11 +506,11 @@
     d.innerHTML = '<div class="mark">' + sunMark() + '</div><h3>' + t('doneTitle') + '</h3>' +
       '<div class="code-row"><span class="badge pending">' + esc(T[lang].st['Chờ xác nhận']) + '</span><div class="code">' + esc(res.codes.join(' · ')) + '</div>' +
       '<button class="btn ghost sm" type="button" id="copy-code">' + t('copyCode') + '</button></div>' +
-      '<p>' + t('doneText')(esc(phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'))) + (res.emailSent ? ' ' + t('doneEmail') : '') + '</p>' +
+      '<p>' + t('doneText')(esc(prettyPhone(phone))) + (res.emailSent ? ' ' + t('doneEmail') : '') + '</p>' +
       '<dl><dt>' + t('roomType') + '</dt><dd>' + esc(tr(k.type.name)) + (res.qty > 1 ? ' × ' + res.qty : '') + ' · ' + esc(k.prop.name) + '</dd>' +
-      '<dt>' + t('guestsRoom') + '</dt><dd>' + t('guestN')(res.guests || res.qty) + ' · ' + t('roomsCount')(res.qty || 1) + '</dd>' +
+      '<dt>' + t('guestsRoom') + '</dt><dd>' + t('guestN')(res.guests || res.qty) + (res.children ? ' + ' + t('kidsN')(res.children) : '') + ' · ' + t('roomsCount')(res.qty || 1) + '</dd>' +
       '<dt>' + t('stay') + '</dt><dd>' + niceDate(res.checkIn) + ' → ' + niceDate(res.checkOut) + ' (' + t('nightsN')(res.nights) + ')</dd>' +
-      '<dt>' + t('total') + '</dt><dd>' + money(res.total) + '</dd></dl>' +
+      '<dt>' + t('total') + '</dt><dd>' + money(res.total) + (res.holiday ? '<small class="holiday-note">' + esc(t('holidayNote')(res.holiday)) + '</small>' : '') + '</dd></dl>' +
       '<p class="change-how">' + t('changeHow')(esc(tel)) + '</p>' +
       '<div class="actions"><button class="btn primary" type="button" id="lookup-this">' + t('lookupThis') + '</button>' +
       '<a class="btn peach" href="tel:' + tel.replace(/\s/g, '') + '">' + t('callNow') + '</a>' +
@@ -532,7 +552,7 @@
         '<div>' + t('guestName') + '<b>' + esc(r.name) + '</b></div>' +
         '<div>' + t('roomType') + '<b>' + esc(tr(r.typeName || '—')) + (r.room ? ' · ' + t('lkRoom') + ' ' + esc(r.room) : '') + '</b></div>' +
         '<div>' + t('stay') + '<b>' + f(r.checkIn) + ' → ' + f(r.checkOut) + '</b></div>' +
-        (r.guests || r.rooms ? '<div>' + t('guestsRoom') + '<b>' + (r.guests ? t('guestN')(r.guests) : '—') + ' · ' + t('roomsCount')(r.rooms || 1) + '</b></div>' : '') +
+        (r.guests || r.rooms ? '<div>' + t('guestsRoom') + '<b>' + (r.guests ? t('guestN')(r.guests) : '—') + (r.children ? ' + ' + t('kidsN')(r.children) : '') + ' · ' + t('roomsCount')(r.rooms || 1) + '</b></div>' : '') +
         '<div>' + t('total') + '<b>' + money(r.total) + '</b></div>' +
         (r.paid > 0 ? '<div>' + t('lkPaid') + '<b>' + money(r.paid) + '</b></div><div>' + t('lkRemain') + '<b>' + money(r.remaining) + '</b></div>' : '') +
         '</div>' +
