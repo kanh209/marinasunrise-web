@@ -40,12 +40,22 @@
       roomType: 'Loại phòng', stay: 'Lưu trú', total: 'Tạm tính', newBooking: 'Đặt thêm phòng khác', callNow: 'Gọi khách sạn',
       st: { 'Chờ xác nhận': 'Chờ khách sạn xác nhận', 'Đã đặt': 'Đã xác nhận', 'Đã nhận phòng': 'Đang lưu trú', 'Đã trả phòng': 'Đã trả phòng', 'Đã huỷ': 'Đã huỷ' },
       lkRoom: 'Phòng', lkPaid: 'Đã thanh toán', lkRemain: 'Còn lại', status: 'Trạng thái', guestName: 'Khách',
+      navGuide: 'Cẩm nang', guideTitle: 'Cẩm nang du lịch', guideAll: 'Xem tất cả bài viết',
+      guestsRoom: 'Khách / phòng', guestLimit: function (n, r) { return 'Tối đa ' + n + ' khách cho ' + r + ' phòng loại này.'; },
+      datesChanged: 'Bạn vừa đổi ngày. Bấm "Xem phòng trống" để xem giá và phòng cho ngày mới.',
+      copyCode: 'Sao chép mã', copied: 'Đã sao chép', lookupThis: 'Tra cứu đơn này',
+      changeHow: function (tel) { return 'Muốn đổi ngày hoặc huỷ? Gọi <a href="tel:' + tel.replace(/\s/g, '') + '">' + tel + '</a>. Website không thu tiền trước nên huỷ không mất phí.'; },
+      photoN: function (i, n) { return 'Xem ảnh ' + i + ' trên ' + n; },
       err: {
         NEED_DATES: 'Vui lòng chọn ngày nhận và trả phòng.', BAD_DATES: 'Ngày trả phòng phải sau ngày nhận phòng.',
         PAST: 'Ngày nhận phòng đã qua, vui lòng chọn lại.', BAD_NAME: 'Vui lòng nhập họ tên.',
         BAD_PHONE: 'Số điện thoại chưa đúng (10 số, vd 0901 234 567).', BAD_EMAIL: 'Email chưa đúng định dạng.',
         NETWORK: 'Không kết nối được tới khách sạn. Kiểm tra mạng rồi thử lại, hoặc gọi hotline.',
         LOOKUP_NEED: 'Vui lòng nhập mã đặt chỗ và số điện thoại.',
+        LOOKUP_FORMAT: 'Mã đặt chỗ gồm MS- và 6 chữ số, ví dụ MS-123456. Vui lòng kiểm tra lại.',
+        NOT_FOUND: 'Không tìm thấy đơn khớp mã và số điện thoại này. Vui lòng kiểm tra lại cả hai thông tin (đúng số điện thoại đã dùng khi đặt).',
+        TOO_MANY_GUESTS: 'Số khách vượt sức chứa của số phòng đã chọn. Hãy tăng số phòng hoặc giảm số khách.',
+        STALE: 'Ngày lưu trú đã thay đổi. Vui lòng tìm lại phòng trống cho ngày mới.',
         CONSENT: 'Vui lòng đánh dấu đồng ý Chính sách bảo vệ dữ liệu cá nhân và Điều khoản đặt phòng.'
       }
     },
@@ -82,17 +92,28 @@
       roomType: 'Room type', stay: 'Stay', total: 'Estimated total', newBooking: 'Book another room', callNow: 'Call the hotel',
       st: { 'Chờ xác nhận': 'Awaiting hotel confirmation', 'Đã đặt': 'Confirmed', 'Đã nhận phòng': 'Checked in', 'Đã trả phòng': 'Checked out', 'Đã huỷ': 'Cancelled' },
       lkRoom: 'Room', lkPaid: 'Paid', lkRemain: 'Balance', status: 'Status', guestName: 'Guest',
+      navGuide: 'Travel guide', guideTitle: 'Travel guide (in Vietnamese)', guideAll: 'All articles',
+      guestsRoom: 'Guests / rooms', guestLimit: function (n, r) { return 'Up to ' + n + ' guests for ' + r + (r > 1 ? ' rooms' : ' room') + ' of this type.'; },
+      datesChanged: 'You changed the dates. Tap "See available rooms" to see rooms and prices for the new dates.',
+      copyCode: 'Copy code', copied: 'Copied', lookupThis: 'View this booking',
+      changeHow: function (tel) { return 'Need to change or cancel? Call <a href="tel:' + tel.replace(/\s/g, '') + '">' + tel + '</a>. Nothing is charged online, so cancelling is free.'; },
+      photoN: function (i, n) { return 'View photo ' + i + ' of ' + n; },
       err: {
         NEED_DATES: 'Please choose check-in and check-out dates.', BAD_DATES: 'Check-out must be after check-in.',
         PAST: 'That check-in date has passed.', BAD_NAME: 'Please enter your name.',
         BAD_PHONE: 'Please enter a valid Vietnamese phone number (10 digits).', BAD_EMAIL: 'Please check your email address.',
         NETWORK: 'Could not reach the hotel. Check your connection and try again, or call us.',
         LOOKUP_NEED: 'Please enter your booking code and phone number.',
+        LOOKUP_FORMAT: 'A booking code looks like MS-123456 (MS- and 6 digits). Please check it.',
+        BAD_REQUEST: 'Please check your booking code (MS-123456) and phone number.',
+        TOO_MANY_GUESTS: 'Too many guests for the rooms selected. Add a room or reduce the number of guests.',
+        STALE: 'Your dates changed. Please search again for the new dates.',
+        BAD_DATES: 'Check-out must be after check-in.', PAST: 'That check-in date has passed.',
         CONSENT: 'Please tick the box to agree to the Personal Data Protection Policy and Booking Terms.',
         SOLD_OUT: 'Sorry, this room type has just sold out for your dates.', TOO_LONG: 'Online bookings are limited to 30 nights. Please call us for longer stays.',
         TOO_FAR: 'Bookings open up to 365 days ahead.', LIMIT_PHONE: 'This phone number already has several requests waiting. Please call us.',
         DUPLICATE: 'This request was just sent. We will call you shortly.', BUSY: 'We are receiving many requests. Please try again in a moment.',
-        CLOSED: 'Online booking is paused. Please call us.', NOT_FOUND: 'No booking matches that code and phone number.',
+        CLOSED: 'Online booking is paused. Please call us.', NOT_FOUND: 'No booking matches that code and phone number. Please check both (use the phone number you booked with).',
         SPAM: 'That was quick! Please check your details and send again.', BAD_TYPE: 'This room type is no longer available online. Please reload the page.'
       }
     }
@@ -102,7 +123,7 @@
   var t = function (k) { return T[lang][k]; };
   function errText(code, serverMsg) {
     // Server trả câu tiếng Việt; khi xem tiếng Anh thì dịch theo mã lỗi
-    if (lang === 'vi') return serverMsg || T.vi.err[code] || T.vi.err.NETWORK;
+    if (lang === 'vi') return (code === 'NOT_FOUND' ? T.vi.err.NOT_FOUND : serverMsg) || T.vi.err[code] || T.vi.err.NETWORK;
     return T.en.err[code] || T.en.err.NETWORK;
   }
   function applyLang() {
@@ -123,6 +144,20 @@
   /* ======================= TIỆN ÍCH ======================= */
   var money = function (n) { return (Number(n) || 0).toLocaleString('vi-VN') + ' đ'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  /* Tên loại phòng, tiện nghi trong dữ liệu là tiếng Việt: dịch nhanh các từ thường gặp khi xem tiếng Anh */
+  var EN_WORDS = [[/(\d+)\s*giường đôi/gi, function (m, n) { return n + (n > 1 ? ' double beds' : ' double bed'); }],
+    [/(\d+)\s*giường đơn/gi, function (m, n) { return n + (n > 1 ? ' single beds' : ' single bed'); }],
+    [/(\d+)\s*giường/gi, function (m, n) { return n + (n > 1 ? ' beds' : ' bed'); }],
+    [/có cửa sổ/gi, 'with window'], [/có ban công/gi, 'with balcony'], [/view biển|hướng biển/gi, 'sea view'],
+    [/phòng gia đình/gi, 'family room'], [/phòng đôi/gi, 'double room'], [/phòng đơn/gi, 'single room'],
+    [/điều hoà|điều hòa|máy lạnh/gi, 'Air conditioning'], [/tủ lạnh/gi, 'Fridge'], [/tắm nước nóng|nước nóng/gi, 'Hot shower'],
+    [/bàn làm việc/gi, 'Desk'], [/máy sấy tóc/gi, 'Hair dryer'], [/ấm đun nước/gi, 'Kettle'], [/khăn tắm/gi, 'Towels']];
+  function tr(s) {
+    s = String(s == null ? '' : s);
+    if (lang !== 'en') return s;
+    EN_WORDS.forEach(function (w) { s = s.replace(w[0], w[1]); });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
   function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function parseYmd(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(s, n) { var d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
@@ -166,7 +201,7 @@
     $('intro-text').textContent = intro;
     $('intro-text').hidden = !intro;
     $('gallery').innerHTML = gal.map(function (g, i) {
-      return '<button type="button" class="g-item" data-gal="' + i + '"><img src="' + esc(g.thumb) + '" alt="" loading="lazy"></button>';
+      return '<button type="button" class="g-item" data-gal="' + i + '" aria-label="' + esc(t('photoN')(i + 1, gal.length)) + '"><img src="' + esc(g.thumb) + '" alt="" loading="lazy"></button>';
     }).join('');
   }
 
@@ -258,7 +293,7 @@
     var multi = state.cfg.properties.length > 1;
     box.innerHTML = items.map(function (it) {
       var m = typeMeta(it.ty.key, it.ty.name);
-      var img = m.photos.length ? '<img src="' + esc(m.photos[0].thumb) + '" alt="' + esc(it.ty.name) + '" loading="lazy">' : sunMark();
+      var img = m.photos.length ? '<img src="' + esc(m.photos[0].thumb) + '" alt="' + esc(tr(it.ty.name)) + '" loading="lazy">' : sunMark();
       var facts = [];
       if (multi) facts.push(esc(it.p.name));
       if (m.capacity) facts.push(t('maxGuests')(m.capacity));
@@ -266,32 +301,71 @@
       return '<article class="cat-item">' +
         (m.photos.length ? '<button type="button" class="img" data-key="' + esc(it.ty.key) + '" aria-label="' + esc(t('seePhotos')(m.photos.length)) + '">' + img +
           (m.photos.length > 1 ? '<span class="pc">' + esc(t('seePhotos')(m.photos.length)) + '</span>' : '') + '</button>' : '<div class="img">' + img + '</div>') +
-        '<h3>' + esc(it.ty.name) + '</h3>' +
+        '<h3>' + esc(tr(it.ty.name)) + '</h3>' +
         (facts.length ? '<p class="meta">' + facts.join(' · ') + '</p>' : '') +
         (m.desc ? '<p class="desc">' + esc(m.desc) + '</p>' : '') +
-        (m.amenities.length ? '<ul class="amen">' + m.amenities.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
+        (m.amenities.length ? '<ul class="amen">' + m.amenities.map(function (a) { return '<li>' + esc(tr(a)) + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="from">' + (it.ty.priceFrom !== it.ty.priceTo ? t('fromPrice') + ' ' : '') + money(it.ty.priceFrom) + ' <span class="per">' + t('perNight') + '</span></p></article>';
     }).join('');
   }
 
   /* ---------- Tìm phòng trống ---------- */
+  /* QA-02: kết quả chỉ dùng được cho đúng bộ ngày đã tìm. Đổi ngày là bỏ kết quả cũ, phản hồi về muộn của lần tìm trước bị bỏ qua. */
+  var searchSeq = 0;
+  function markInvalid(el, on) { if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+  function invalidateResults(showNote) {
+    searchSeq++;
+    state.avail = null;
+    state.pick = null;
+    $('results').innerHTML = showNote ? '<p class="results-note">' + esc(t('datesChanged')) + '</p>' : '';
+    $('search-btn').disabled = !!(state.cfg && state.cfg.enabled === false);
+    $('search-btn').textContent = t('searchBtn');
+  }
   function search(e) {
     if (e) e.preventDefault();
     var a = $('in-date').value, b = $('out-date').value, errEl = $('search-error');
     errEl.textContent = '';
-    if (!a || !b) { errEl.textContent = T[lang].err.NEED_DATES; return; }
-    if (nightsBetween(a, b) < 1) { errEl.textContent = T[lang].err.BAD_DATES; return; }
+    markInvalid($('in-date'), false); markInvalid($('out-date'), false);
+    var today = (state.cfg && state.cfg.today) || ymd(new Date());
+    var fail = function (code, el) { invalidateResults(false); errEl.textContent = T[lang].err[code]; if (el) { markInvalid(el, true); el.focus(); } };
+    if (!a || !b) return fail('NEED_DATES', !a ? $('in-date') : $('out-date'));
+    if (a < today) return fail('PAST', $('in-date'));
+    if (nightsBetween(a, b) < 1) return fail('BAD_DATES', $('out-date'));
     hideGuestStep();
+    var seq = ++searchSeq;
+    state.avail = null;
     var btn = $('search-btn');
     btn.disabled = true; btn.textContent = t('searching');
     $('results').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
     apiGet({ api: 'availability', checkIn: a, checkOut: b }).then(function (res) {
+      if (seq !== searchSeq) return;   // ngày đã đổi trong lúc chờ
       if (!res.ok) { $('results').innerHTML = ''; errEl.textContent = errText(res.code, res.message); return; }
+      if (res.checkIn !== $('in-date').value || res.checkOut !== $('out-date').value) { $('results').innerHTML = ''; return; }
       state.avail = res;
+      saveStay();
       renderResults();
+      if (state.resumeKey) {   // QA-05: tải lại trang thì mở lại đúng loại phòng đã chọn nếu còn phòng
+        var key = state.resumeKey; state.resumeKey = null;
+        res.properties.forEach(function (p, pi) { p.types.forEach(function (ty, ti) { if (ty.key === key && ty.available > 0) choose(pi, ti); }); });
+      }
     }).catch(function () {
+      if (seq !== searchSeq) return;
       $('results').innerHTML = ''; errEl.textContent = errText('NETWORK');
-    }).then(function () { btn.disabled = false; btn.textContent = t('searchBtn'); });
+    }).then(function () { if (seq === searchSeq) { btn.disabled = false; btn.textContent = t('searchBtn'); } });
+  }
+
+  /* QA-05: nhớ ngày lưu trú và loại phòng đang chọn trong phiên (không lưu thông tin cá nhân) */
+  function saveStay() {
+    try {
+      sessionStorage.setItem('ms_stay', JSON.stringify({ a: $('in-date').value, b: $('out-date').value, k: state.pick ? state.pick.type.key : '', at: Date.now() }));
+    } catch (x) {}
+  }
+  function readStay(today) {
+    try {
+      var s = JSON.parse(sessionStorage.getItem('ms_stay') || 'null');
+      if (!s || Date.now() - s.at > 2 * 3600 * 1000 || !s.a || !s.b || s.a < today || s.b <= s.a) return null;
+      return s;
+    } catch (x) { return null; }
   }
 
   function renderResults() {
@@ -308,7 +382,8 @@
         var thumb = info.photos.length ? '<img class="thumb" src="' + esc(info.photos[0].thumb) + '" alt="" loading="lazy">' : '<div class="thumb ph">' + sunMark() + '</div>';
         var cls = sold ? 'none' : ty.available <= 2 ? 'low' : '';
         html += '<div class="type-row' + (sold ? ' sold' : '') + '">' + thumb +
-          '<div><h4>' + esc(ty.name) + '</h4>' + (info.desc ? '<p class="desc">' + esc(info.desc) + '</p>' : '') +
+          '<div><h4>' + esc(tr(ty.name)) + '</h4>' + (info.capacity ? '<p class="cap">' + esc(t('maxGuests')(info.capacity)) + ' / ' + (lang === 'vi' ? 'phòng' : 'room') + '</p>' : '') +
+          (info.desc ? '<p class="desc">' + esc(lang === 'en' && info.descEn ? info.descEn : info.desc) + '</p>' : '') +
           '<span class="avail ' + cls + '">' + (sold ? t('soldOut') : t('left')(ty.available)) + '</span></div>' +
           '<div class="price"><div><span class="per">' + (ty.samePrice ? '' : t('fromPrice') + ' ') + money(ty.pricePerNight) + ' ' + t('perNight') + '</span>' +
           '<span class="amt">' + money(ty.amount) + '</span><span class="per">' + t('totalFor')(r.nights) + '</span></div>' +
@@ -322,11 +397,15 @@
 
   /* ---------- Bước thông tin khách ---------- */
   function choose(pi, ti) {
+    if (!state.avail || state.avail.checkIn !== $('in-date').value || state.avail.checkOut !== $('out-date').value) {
+      invalidateResults(false); $('search-error').textContent = T[lang].err.STALE; return;
+    }
     var p = state.avail.properties[pi], ty = p.types[ti];
-    state.pick = { prop: p, type: ty, checkIn: state.avail.checkIn, checkOut: state.avail.checkOut, nights: state.avail.nights };
+    state.pick = { prop: p, type: ty, cap: typeMeta(ty.key, ty.name).capacity || 0, checkIn: state.avail.checkIn, checkOut: state.avail.checkOut, nights: state.avail.nights };
+    saveStay();
     var maxRooms = Math.min(ty.available, (state.cfg && state.cfg.maxRooms) || 3);
     $('g-rooms').innerHTML = Array.from({ length: maxRooms }, function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('');
-    $('g-guests').innerHTML = Array.from({ length: 12 }, function (_, i) { return '<option value="' + (i + 1) + '"' + (i === 1 ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('');
+    updateGuestLimit(2);
     renderPickSummary();
     $('results').hidden = true;
     $('search-form').hidden = true;
@@ -338,13 +417,25 @@
   }
   function renderPickSummary() {
     var k = state.pick;
-    $('pick-summary').innerHTML = t('summary')({ type: esc(k.type.name), prop: esc(k.prop.name), a: niceDate(k.checkIn), b: niceDate(k.checkOut), n: k.nights });
+    $('pick-summary').innerHTML = t('summary')({ type: esc(tr(k.type.name)), prop: esc(k.prop.name), a: niceDate(k.checkIn), b: niceDate(k.checkOut), n: k.nights });
     updateTotal();
+    updateGuestLimit();
   }
   function updateTotal() {
     if (!state.pick) return;
     var qty = Number($('g-rooms').value) || 1;
     $('g-total').textContent = money(state.pick.type.amount * qty);
+  }
+  /* QA-03: số khách tối đa = sức chứa mỗi phòng × số phòng */
+  function updateGuestLimit(prefer) {
+    if (!state.pick) return;
+    var qty = Number($('g-rooms').value) || 1, cap = state.pick.cap;
+    var max = cap ? cap * qty : 12;
+    var cur = prefer || Number($('g-guests').value) || 2;
+    var sel = Math.min(cur, max);
+    $('g-guests').innerHTML = Array.from({ length: max }, function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === sel ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('');
+    var hint = $('g-guest-hint');
+    if (hint) hint.textContent = cap ? t('guestLimit')(max, qty) + (cur > max ? ' ' + (lang === 'vi' ? 'Đã giảm số khách cho phù hợp.' : 'Guests reduced to fit.') : '') : '';
   }
   function hideGuestStep() {
     $('guest-step').hidden = true; $('done-step').hidden = true;
@@ -363,6 +454,9 @@
     if (!$('g-consent').checked) { $('g-consent').focus(); errEl.textContent = T[lang].err.CONSENT; return; }
 
     var k = state.pick;
+    if (!k || !state.avail || k.checkIn !== state.avail.checkIn || k.checkOut !== state.avail.checkOut) { errEl.textContent = T[lang].err.STALE; return; }
+    var qtyN = Number($('g-rooms').value) || 1, guestsN = Number($('g-guests').value) || 1;
+    if (k.cap && guestsN > k.cap * qtyN) { $('g-guests').focus(); errEl.textContent = T[lang].err.TOO_MANY_GUESTS; return; }
     var body = {
       action: 'create', propertyId: k.prop.id, roomType: k.type.name, checkIn: k.checkIn, checkOut: k.checkOut,
       rooms: Number($('g-rooms').value) || 1, guests: Number($('g-guests').value) || 1,
@@ -377,6 +471,8 @@
         if (res.code === 'SOLD_OUT') { state.avail = null; }
         return;
       }
+      res.guests = guestsN;
+      try { sessionStorage.removeItem('ms_stay'); } catch (x) {}
       showDone(res, phone);
     }).catch(function () { errEl.textContent = errText('NETWORK'); })
       .then(function () { btn.disabled = false; btn.textContent = t('submitBtn'); });
@@ -388,15 +484,30 @@
     $('guest-step').hidden = true;
     var d = $('done-step');
     d.innerHTML = '<div class="mark">' + sunMark() + '</div><h3>' + t('doneTitle') + '</h3>' +
-      '<div class="code">' + esc(res.codes.join(' · ')) + '</div>' +
+      '<div class="code-row"><span class="badge pending">' + esc(T[lang].st['Chờ xác nhận']) + '</span><div class="code">' + esc(res.codes.join(' · ')) + '</div>' +
+      '<button class="btn ghost sm" type="button" id="copy-code">' + t('copyCode') + '</button></div>' +
       '<p>' + t('doneText')(esc(phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'))) + (res.emailSent ? ' ' + t('doneEmail') : '') + '</p>' +
-      '<dl><dt>' + t('roomType') + '</dt><dd>' + esc(k.type.name) + (res.qty > 1 ? ' × ' + res.qty : '') + ' · ' + esc(k.prop.name) + '</dd>' +
+      '<dl><dt>' + t('roomType') + '</dt><dd>' + esc(tr(k.type.name)) + (res.qty > 1 ? ' × ' + res.qty : '') + ' · ' + esc(k.prop.name) + '</dd>' +
+      '<dt>' + t('guestsRoom') + '</dt><dd>' + t('guestN')(res.guests || res.qty) + ' · ' + t('roomsCount')(res.qty || 1) + '</dd>' +
       '<dt>' + t('stay') + '</dt><dd>' + niceDate(res.checkIn) + ' → ' + niceDate(res.checkOut) + ' (' + t('nightsN')(res.nights) + ')</dd>' +
       '<dt>' + t('total') + '</dt><dd>' + money(res.total) + '</dd></dl>' +
-      '<div class="actions"><a class="btn peach" href="tel:' + tel.replace(/\s/g, '') + '">' + t('callNow') + '</a>' +
+      '<p class="change-how">' + t('changeHow')(esc(tel)) + '</p>' +
+      '<div class="actions"><button class="btn primary" type="button" id="lookup-this">' + t('lookupThis') + '</button>' +
+      '<a class="btn peach" href="tel:' + tel.replace(/\s/g, '') + '">' + t('callNow') + '</a>' +
       '<button class="btn ghost" type="button" id="again-btn">' + t('newBooking') + '</button></div>';
     d.hidden = false;
     d.focus();
+    $('copy-code').onclick = function () {
+      var b = this, txt = res.codes.join(' ');
+      var ok = function () { b.textContent = t('copied'); setTimeout(function () { b.textContent = t('copyCode'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(d.querySelector('.code')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    };
+    $('lookup-this').onclick = function () {
+      $('l-code').value = res.codes[0]; $('l-phone').value = phone;
+      $('lookup').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      lookup();
+    };
     $('again-btn').onclick = function () {
       state.pick = null; $('guest-form').reset(); hideGuestStep(); search();
     };
@@ -404,9 +515,13 @@
 
   /* ---------- Tra cứu đơn ---------- */
   function lookup(e) {
-    e.preventDefault();
-    var code = $('l-code').value.trim(), phone = cleanPhone($('l-phone').value), box = $('lookup-result');
-    if (!code || !phone) { box.innerHTML = '<p class="form-error">' + T[lang].err.LOOKUP_NEED + '</p>'; return; }
+    if (e) e.preventDefault();
+    var code = $('l-code').value.trim().toUpperCase().replace(/\s/g, ''), phone = cleanPhone($('l-phone').value), box = $('lookup-result');
+    markInvalid($('l-code'), false); markInvalid($('l-phone'), false);
+    if (!code || !$('l-phone').value.trim()) { box.innerHTML = '<p class="form-error">' + T[lang].err.LOOKUP_NEED + '</p>'; return; }
+    if (!/^(MS-?)?\d{6}$/.test(code)) { markInvalid($('l-code'), true); box.innerHTML = '<p class="form-error">' + T[lang].err.LOOKUP_FORMAT + '</p>'; return; }
+    if (!phone) { markInvalid($('l-phone'), true); box.innerHTML = '<p class="form-error">' + T[lang].err.BAD_PHONE + '</p>'; return; }
+    code = 'MS-' + code.replace(/^MS-?/, '');
     box.innerHTML = '<div class="skeleton"></div>';
     apiGet({ api: 'lookup', code: code, phone: phone }).then(function (r) {
       if (!r.ok) { box.innerHTML = '<p class="form-error">' + esc(errText(r.code, r.message)) + '</p>'; return; }
@@ -415,11 +530,13 @@
       box.innerHTML = '<div class="lk-card"><span class="badge ' + cls + '">' + esc(T[lang].st[r.status] || r.status) + '</span>' +
         '<div>' + t('code') + '<b>' + esc(r.code) + '</b></div>' +
         '<div>' + t('guestName') + '<b>' + esc(r.name) + '</b></div>' +
-        '<div>' + t('roomType') + '<b>' + esc(r.typeName || '—') + (r.room ? ' · ' + t('lkRoom') + ' ' + esc(r.room) : '') + '</b></div>' +
+        '<div>' + t('roomType') + '<b>' + esc(tr(r.typeName || '—')) + (r.room ? ' · ' + t('lkRoom') + ' ' + esc(r.room) : '') + '</b></div>' +
         '<div>' + t('stay') + '<b>' + f(r.checkIn) + ' → ' + f(r.checkOut) + '</b></div>' +
+        (r.guests || r.rooms ? '<div>' + t('guestsRoom') + '<b>' + (r.guests ? t('guestN')(r.guests) : '—') + ' · ' + t('roomsCount')(r.rooms || 1) + '</b></div>' : '') +
         '<div>' + t('total') + '<b>' + money(r.total) + '</b></div>' +
         (r.paid > 0 ? '<div>' + t('lkPaid') + '<b>' + money(r.paid) + '</b></div><div>' + t('lkRemain') + '<b>' + money(r.remaining) + '</b></div>' : '') +
-        '</div>';
+        '</div>' +
+        (r.status !== 'Đã huỷ' && r.status !== 'Đã trả phòng' ? '<p class="change-how">' + t('changeHow')(esc(window.MS.contact(state.cfg).hotlines[0] || '')) + '</p>' : '');
     }).catch(function () { box.innerHTML = '<p class="form-error">' + errText('NETWORK') + '</p>'; });
   }
 
@@ -431,20 +548,28 @@
     renderCatalog();
     applyLang();
 
+    var onDate = function () {
+      $('search-error').textContent = '';
+      markInvalid($('in-date'), false); markInvalid($('out-date'), false);
+      if (state.avail || searchSeq) invalidateResults(!!$('results').innerHTML || !!state.avail);
+      updateNights();
+    };
     $('in-date').addEventListener('change', function () {
       var a = this.value;
-      if (!a) return;
-      $('out-date').min = addDays(a, 1);
-      if (!$('out-date').value || $('out-date').value <= a) $('out-date').value = addDays(a, 1);
-      updateNights();
+      if (a) {
+        $('out-date').min = addDays(a, 1);
+        if (!$('out-date').value || $('out-date').value <= a) $('out-date').value = addDays(a, 1);
+      }
+      onDate();
     });
-    $('out-date').addEventListener('change', updateNights);
+    ['input'].forEach(function (ev) { $('in-date').addEventListener(ev, function () { if (state.avail) invalidateResults(true); }); $('out-date').addEventListener(ev, function () { if (state.avail) invalidateResults(true); }); });
+    $('out-date').addEventListener('change', onDate);
     $('search-form').addEventListener('submit', search);
     $('results').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-p]');
       if (b) choose(+b.dataset.p, +b.dataset.t);
     });
-    $('g-rooms').addEventListener('change', updateTotal);
+    $('g-rooms').addEventListener('change', function () { updateTotal(); updateGuestLimit(); });
     $('room-catalog').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-key]');
       if (b) { var k = b.dataset.key; openPhotos(typeMeta(k, '').photos, 0); }
@@ -474,6 +599,12 @@
       if (!cfg.ok) throw new Error(cfg.message);
       state.cfg = cfg;
       initDates(cfg.today || ymd(new Date()));
+      var stay = cfg.enabled ? readStay(cfg.today || ymd(new Date())) : null;
+      if (stay) {
+        $('in-date').value = stay.a; $('out-date').min = addDays(stay.a, 1); $('out-date').value = stay.b; updateNights();
+        state.resumeKey = stay.k || null;
+        setTimeout(search, 0);
+      }
       window.MS.fillFooter(cfg);
       applyCms();
       renderCatalog();

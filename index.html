@@ -32,7 +32,7 @@
   <nav class="nav" aria-label="Chính">
     <a href="#rooms" data-i18n="navRooms">Loại phòng</a>
     <a href="#lookup" data-i18n="navLookup">Tra cứu đơn</a>
-    <a href="/cam-nang/" id="nav-guide" hidden>Cẩm nang</a>
+    <a href="/cam-nang/" id="nav-guide" data-i18n="navGuide" hidden>Cẩm nang</a>
     <a href="#contact" data-i18n="navContact">Liên hệ</a>
   </nav>
   <div class="top-actions">
@@ -94,6 +94,7 @@
           <div class="grid2 tight">
             <label class="f"><span data-i18n="guests">Số khách</span><select id="g-guests"></select></label>
             <label class="f"><span data-i18n="roomsQty">Số phòng</span><select id="g-rooms"></select></label>
+            <small id="g-guest-hint" class="guest-hint" aria-live="polite"></small>
           </div>
         </div>
         <label class="f"><span><span data-i18n="note">Ghi chú cho khách sạn</span> <em data-i18n="optional">(không bắt buộc)</em></span>
@@ -138,8 +139,8 @@
 
   <section class="guide" id="guide" hidden aria-labelledby="guide-title">
     <div class="guide-head">
-      <h2 id="guide-title">Cẩm nang du lịch</h2>
-      <a href="/cam-nang/">Xem tất cả bài viết</a>
+      <h2 id="guide-title" data-i18n="guideTitle">Cẩm nang du lịch</h2>
+      <a href="/cam-nang/" data-i18n="guideAll">Xem tất cả bài viết</a>
     </div>
     <div class="post-grid" id="guide-grid"></div>
   </section>

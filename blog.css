@@ -120,3 +120,17 @@ html { scroll-padding-top: 84px; }
   .top.solid .top-actions { gap: 6px; }
   .btn-home { padding: 6px 11px 6px 9px; font-size: 13px; }
 }
+
+/* ---------- v12: cải thiện luồng đặt phòng (review 06/12) ---------- */
+.results-note { margin: 4px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--cream); color: var(--navy); font-size: 15px; }
+.type-row .cap { margin: 2px 0 4px; font-size: 14px; color: var(--muted); }
+.guest-hint { grid-column: 1 / -1; display: block; margin-top: -4px; color: var(--muted); font-size: 13.5px; }
+.guest-hint:empty { display: none; }
+.code-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px; }
+.code-row .code { margin: 0; }
+.btn.sm { padding: 6px 12px; font-size: 14px; min-height: 0; }
+.change-how { margin: 12px 0 0; font-size: 14.5px; color: var(--muted); }
+.change-how a { color: var(--navy); font-weight: 500; }
+.lookup-result .change-how { margin-top: 10px; }
+.done-step .actions { flex-wrap: wrap; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #C0392B !important; box-shadow: 0 0 0 3px rgba(192, 57, 43, .15); }
